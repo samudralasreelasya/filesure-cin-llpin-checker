@@ -13,9 +13,12 @@ test("warns for a future incorporation year", () => assert.equal(parseCIN("U7290
 test("ignores blank lines", () => assert.equal(checkBatch("\n\n" + validCIN + "\n\n").length, 1));
 test("recognizes a PAN pasted by mistake", () => assert.match(checkBatch("ABCDE1234F")[0].reasons[0], /PAN/));
 test("recognizes a GSTIN pasted by mistake", () => assert.match(checkBatch("27ABCDE1234F1Z5")[0].reasons[0], /GSTIN/));
-test("accepts documented LLPIN pattern with limitations", () => {
-  const result = parseLLPIN("aab-1234"); assert.equal(result.status, "valid");
-  assert.equal(result.normalized, "AAB-1234"); assert.match(result.reasons[0], /do not encode state/);
+test("marks LLPIN pattern matches for separate MCA verification", () => {
+  const result = parseLLPIN("aab-1234");
+
+  assert.equal(result.status, "warning");
+  assert.equal(result.normalized, "AAB-1234");
+  assert.match(result.reasons[0], /verify this LLPIN separately/);
 });
 test("warns on duplicate values", () => {
   const results = checkBatch(`${validCIN}\n${validCIN}`);

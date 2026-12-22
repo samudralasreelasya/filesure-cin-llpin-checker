@@ -63,9 +63,10 @@ export function parseLLPIN(value) {
     if (normalized.length !== 8) return invalid(result, explainLength(normalized, 8, "LLPIN including its hyphen"));
     return invalid(result, "LLPIN must use three letters, a hyphen, and four digits (for example, ABC-1234). This pattern is based on published secondary references; MCA's public material located for this project confirms the identifier but does not publish a full character-level specification.");
   }
-  result.status = "valid";
-  result.reasons.push("LLPIN format recognized. Its characters do not encode state, incorporation year, listing status, or company type.");
-  result.referenceNote = "The three-letter, hyphen, four-digit pattern is supported by secondary references; it has not been confirmed in an MCA technical specification.";
+  result.status = "warning";
+  result.reasons.push(
+    "Pattern matched. MCA verification is not available. Please verify this LLPIN separately using official MCA records."
+  );
   return result;
 }
 export function classifyIdentifier(value, currentYear = new Date().getFullYear()) {
