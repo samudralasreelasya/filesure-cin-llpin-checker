@@ -1,69 +1,162 @@
-# FileSure CIN & LLPIN Checker
+# 
+```text
+  ______ _ _      _____
+ |  ____(_) |    / ____|
+ | |__   _| | ___| (___  _   _ _ __ ___
+ |  __| | | |/ _ \\___ \\| | | | '__/ _ \\
+ | |    | | |  __/____) | |_| | | |  __/
+ |_|    |_|_|\\___|_____/ \\__,_|_|  \\___|
 
-A static, browser-only format checker for Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs).
+       CIN & LLPIN FORMAT CHECKER
+```
 
-## Current scope
+<p align="center">
+  **A lightweight, browser-based validator for Indian CIN and LLPIN formats.**
+</p>
 
-- No login, accounts, tracking, analytics, database, or server-side processing.
-- Pasted input is processed locally in the browser and is not persisted by the application.
-- CIN format parsing: 21 characters, listing marker, five-digit industry segment, two-character state/UT code, four-digit year, three-character company-type code, and six-digit registration serial.
-- LLPIN format parsing: `AAA-9999` based on secondary published references. MCA material confirms the LLPIN identifier and its use in filings, but the public MCA sources located for this project do not provide a complete character-level format specification.
-- Duplicate, future-year, old-year, all-zero serial, and unusual listed/private or listed/OPC combinations are warnings, not declarations that an entity is fake.
-- CSV export neutralizes spreadsheet formula-leading values.
-- Input limits: 200,000 characters and 2,000 non-empty lines.
-- No external JavaScript, CSS, fonts, images, or network requests.
+<p align="center">
+  <a href="YOUR_DEPLOYMENT_URL">🚀 Live Demo</a> •
+  <a href="https://github.com/samudralasreelasya/filesure-cin-llpin-checker">GitHub Repository</a>
+</p>
 
-## Run locally
+---
 
-Requires Node.js 20+ for the built-in test runner.
+## About
 
-```sh
+FileSure CIN & LLPIN Checker is a client-side web application designed to validate the **format and structure** of Indian Corporate Identification Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs).
+
+It provides immediate validation results, identifies common input mistakes, and supports CSV export for convenient reporting.
+
+**Important:** Format validation does not verify an entity's existence, active status, or legal compliance with the Ministry of Corporate Affairs (MCA).
+
+## Features
+
+- **CIN validation:** Checks the expected 21-character structure.
+- **LLPIN validation:** Checks the implemented LLPIN format.
+- **Detailed results:** Displays validation status and available decoded fields.
+- **Input error detection:** Identifies common mistakes, including PAN and GSTIN inputs.
+- **Duplicate detection:** Flags repeated identification numbers.
+- **CSV export:** Downloads validation results.
+- **Example input:** Quickly try the application with sample data.
+- **Responsive interface:** Works across desktop and mobile screens.
+- **Privacy-focused:** Processes input directly in the browser without sending it to a backend.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layout |
+| JavaScript | Validation and application logic |
+| Node.js | Running automated tests |
+
+No database, backend API, account system, or analytics service is required.
+
+## Project Structure
+
+```text
+filesure-cin-llpin-checker/
+│
+├── index.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── parser.js
+│   ├── reference-data.js
+│   ├── csv.js
+│   └── app.js
+├── tests/
+│   └── parser.test.js
+├── package.json
+├── _headers
+└── README.md
+```
+
+## Run Locally
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/samudralasreelasya/filesure-cin-llpin-checker.git
+```
+
+**2. Open the project directory**
+
+```bash
+cd filesure-cin-llpin-checker
+```
+
+**3. Start a local server**
+
+```bash
+python -m http.server 8000
+```
+
+**4. Open in your browser**
+
+```text
+http://localhost:8000
+```
+
+Alternatively, use:
+
+```bash
+py -m http.server 8000
+```
+
+## Run Tests
+
+Install Node.js if it is not already installed.
+
+Run:
+
+```bash
 npm test
 ```
 
-For local browser testing, serve this folder with any static file server. Do not open `index.html` as a `file://` URL because browser module loading may be restricted.
+The test suite covers validation rules, malformed inputs, duplicate detection, input limits, and CSV safety.
 
-## Deploy to Cloudflare Pages
+## Validation Notes
 
-1. Push this repository to GitHub.
-2. In Cloudflare Pages, create a project connected to the repository.
-3. Choose **Direct Upload** or **Connect to Git** with no build command.
-4. Set the output directory to `/` (the repository root).
-5. Enable **Always Use HTTPS** in the Cloudflare dashboard.
-6. Confirm the deployed response includes the headers in `_headers`.
+- CIN validation uses a 21-character structural pattern.
+- CIN state and company-type information are checked against the project's reference tables.
+- LLPIN validation uses the implemented `AAA-9999` pattern.
+- LLPIN fields such as state, incorporation year, listing status, and company type are reported as not encoded.
+- Reference data and LLPIN format assumptions require authoritative MCA verification before production use.
 
-## Security notes
+This application should be treated as a format-checking utility, not an official MCA verification service.
 
-- User-provided strings are inserted with `textContent` and DOM node creation; no user-controlled HTML is parsed.
-- CSP is configured in `_headers`. Static hosting must actually serve this file as response headers; verify with browser developer tools or `curl -I`.
-- `connect-src 'none'` prevents this first version from making network requests.
-- HSTS is set for HTTPS deployment. Enable HTTPS and verify the host configuration before production use.
-- No custom firewall or network configuration is required.
-- If an MCA/data.gov.in lookup is added later, implement it behind a server-side endpoint. Keep the API key in server-side secrets, validate input, rate-limit requests, set timeouts, and return a distinct "not found in available dataset" result. Never interpret a missing dataset record as proof that an entity is fake.
+## Privacy & Security
 
-## Reference-data limitations — read before production use
+- Input is processed locally in the browser.
+- No user accounts or database are used.
+- No analytics or tracking are included.
+- CSV exports include protection against common spreadsheet formula injection.
+- Security headers are provided in `_headers` for supported static hosting platforms.
 
-This project intentionally does not claim to implement an MCA-certified specification.
+## Deployment
 
-### CIN
+The project can be deployed using a static hosting platform such as Cloudflare Pages.
 
-The 21-character CIN structure is widely documented. The state/UT and company-type lookup tables in `js/reference-data.js` are curated from published secondary references and must be reconciled against current and historical MCA allocation records before being treated as exhaustive. The parser rejects codes absent from these tables; this means "not recognized by this tool", not "entity does not exist".
+1. Connect the GitHub repository.
+2. Select the `main` branch.
+3. Configure the project as a static site.
+4. Leave the build command empty.
+5. Set the output directory to the repository root.
+6. Deploy the application.
 
-The five-digit industry segment is checked for numeric shape only. This tool does not map it to an NIC edition or infer an industry description. Industry classifications have changed over time; a numeric segment alone is not enough to safely assign a classification edition without a verified mapping.
+**Live Application:** [Open FileSure](YOUR_DEPLOYMENT_URL)
 
-### LLPIN
+## Author
 
-MCA sources confirm that LLPIN is an official identifier used in LLP forms and master-data services. The `AAA-9999` pattern is based on secondary references and is explicitly disclosed as not confirmed by a published MCA technical specification located during initial research. Validate against a sufficiently broad sample of official MCA LLP records before representing it as authoritative.
+**Samudrala Sreelasya**
 
-### Sources consulted
+B.Tech – Computer Science and Engineering
 
-- MCA — Find LLPIN: https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/find-llpin.html
-- MCA — Find CIN: https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/findCinFinalSingleCom.html
-- MCA — Instruction Kit for LLP Form No. 4: https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_LLP_Form_No_%204.pdf
-- MCA — MCA21 Online Help, Master Data Services: https://www.mca.gov.in/MCA21/dca/WebHelp/Help_MCA21_English.pdf
-- Secondary LLPIN pattern reference: https://www.indiafilings.com/llp-registration/registration-number
-- Secondary CIN state-code reference: https://learn.cspratik.com/docs/other-resources/state-codes-cin-format/
+GitHub: [@samudralasreelasya](https://github.com/samudralasreelasya)
 
-## Not an existence or legal-status check
+---
 
-A "Valid format" result means only that the input matches the format and reference rules currently implemented. It does not prove that the company or LLP exists, is active, is listed, or is compliant. Use MCA records for verification.
+<p align="center">
+  Built with HTML, CSS and JavaScript.
+</p>
