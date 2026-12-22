@@ -165,19 +165,6 @@ Subsequent pushes to `main` trigger a new deployment.
 
 **Live Application:** https://filesure-cin-llpin-checker-three.vercel.app/
 
-## Deployment
-
-The project is deployed as a static site on **Vercel**.
-
-1. Import the GitHub repository into Vercel.
-2. Select the `main` branch.
-3. Use the static-site defaults; no build command is required.
-4. Set the output directory to the repository root if Vercel asks for one.
-5. Deploy the application.
-
-Subsequent pushes to `main` trigger a new deployment.
-
-**Live Application:** [Open FileSure](https://filesure-cin-llpin-checker-three.vercel.app/)
 ## Author
 
 **Samudrala Sreelasya**
