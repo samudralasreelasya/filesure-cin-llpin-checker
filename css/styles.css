@@ -1,9 +1,20 @@
 :root {
   color-scheme: light;
-  --accent: #18344b; --accent-hover: #10283a; --ink: #202a33; --muted: #64717d;
-  --line: #d9dfe4; --surface: #fff; --page: #f4f6f7; --soft: #edf1f4;
-  --success: #176b45; --success-bg: #eaf4ee; --warning: #8a5a08; --warning-bg: #fff5df;
-  --danger: #a12d2d; --danger-bg: #fbeeee; --radius: 6px;
+  --accent: #18344b;
+  --accent-hover: #10283a;
+  --ink: #202a33;
+  --muted: #64717d;
+  --line: #d9dfe4;
+  --surface: #ffffff;
+  --page: #f4f6f7;
+  --soft: #edf1f4;
+  --success: #176b45;
+  --success-bg: #eaf4ee;
+  --warning: #8a5a08;
+  --warning-bg: #fff5df;
+  --danger: #a12d2d;
+  --danger-bg: #fbeeee;
+  --radius: 6px;
   font-family: Arial, Helvetica, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -65,10 +76,27 @@ td:first-child { font-family: Consolas, "Courier New", monospace; font-weight: 7
 .site-footer { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0 23px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 [hidden] { display: none !important; }
 @media (max-width: 700px) {
-  .page-shell { padding: 0 16px; } .site-header { min-height: 58px; }
-  .header-caption { font-size: 9px; letter-spacing: .6px; } .workspace { margin: 25px auto 36px; }
-  h1 { font-size: 21px; } textarea { min-height: 165px; } .form-actions { flex-wrap: wrap; }
-  .button-primary { min-width: 100%; } .results-heading { align-items: flex-start; flex-direction: column; }
+  .page-shell { padding: 0 16px; }
+  .site-header { min-height: 58px; }
+  .header-caption { font-size: 9px; letter-spacing: .6px; }
+  .workspace { margin: 25px auto 36px; }
+  h1 { font-size: 21px; }
+  textarea { min-height: 165px; }
+  .form-actions { flex-wrap: wrap; }
+  .button-primary { min-width: 100%; }
+  .results-heading { align-items: flex-start; flex-direction: column; }
   .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer { flex-direction: column; gap: 4px; }
+}
+
+/* Footer support link */
+.footer-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-link:hover {
+  color: var(--accent-hover);
 }
