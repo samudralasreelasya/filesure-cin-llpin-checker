@@ -163,7 +163,9 @@ The project is deployed as a static site on **Vercel**.
 
 Subsequent pushes to `main` trigger a new deployment.
 
-**Live Application:** https://filesure-cin-llpin-checker-three.vercel.app/## Deployment
+**Live Application:** https://filesure-cin-llpin-checker-three.vercel.app/
+
+## Deployment
 
 The project is deployed as a static site on **Vercel**.
 
