@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check the structure of Indian CIN and LLPIN identifiers in bulk. Format validation only; entity existence is not verified.">
+  <meta name="theme-color" content="#18344b">
+  <title>CIN &amp; LLPIN Checker | FileSure</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="FileSure CIN and LLPIN Checker home">FileSure</a>
+      <span class="header-caption">CIN &amp; LLPIN FORMAT CHECKER</span>
+    </header>
+    <section class="workspace" aria-labelledby="page-title">
+      <div class="section-heading">
+        <h1 id="page-title">Check company and LLP numbers</h1>
+        <p>Paste one CIN or LLPIN per line. You can check multiple numbers at once.</p>
+      </div>
+      <form id="checker-form" novalidate>
+        <label for="identifiers" class="field-label">Identification numbers</label>
+        <textarea id="identifiers" name="identifiers" rows="8" spellcheck="false" autocomplete="off" autocapitalize="characters" maxlength="200000" placeholder="Paste CINs or LLPINs here, one per line&#10;Example: U72900TS2020PTC123456"></textarea>
+        <div class="input-meta">
+          <span id="input-help">Up to 2,000 non-empty lines · 200,000 characters maximum</span>
+          <span id="input-count" aria-live="polite">0 characters</span>
+        </div>
+        <p id="input-error" class="message message-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button button-primary" id="check-button" type="submit">Check numbers</button>
+          <button class="button button-secondary" id="example-button" type="button">Load example</button>
+          <button class="button button-text" id="clear-button" type="button">Clear</button>
+        </div>
+      </form>
+      <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <div><h2 id="results-title">Results</h2><p id="results-subtitle" class="muted"></p></div>
+          <button class="button button-secondary" id="download-button" type="button" disabled>Download CSV</button>
+        </div>
+        <div class="summary-grid" aria-label="Result summary">
+          <div class="summary-card"><span class="summary-label">Valid format</span><strong id="valid-count">0</strong></div>
+          <div class="summary-card"><span class="summary-label">Warnings</span><strong id="warning-count">0</strong></div>
+          <div class="summary-card"><span class="summary-label">Invalid</span><strong id="invalid-count">0</strong></div>
+          <div class="summary-card"><span class="summary-label">Total checked</span><strong id="total-count">0</strong></div>
+        </div>
+        <div class="table-toolbar">
+          <label class="filter-control"><input id="invalid-filter" type="checkbox"><span>Show invalid only</span></label>
+          <span id="visible-count" class="muted" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Number</th><th scope="col">Result</th><th scope="col">Entity type</th><th scope="col">Listing</th><th scope="col">State</th><th scope="col">Year</th><th scope="col">Company type</th><th scope="col">Explanation</th></tr></thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <p id="empty-filter-message" class="empty-filter" hidden>No invalid numbers in this batch.</p>
+        <p class="disclaimer"><strong>Important:</strong> A valid format does not prove that a company or LLP exists, is active, or is legally compliant. This tool does not query MCA records. Verify entity details using official Ministry of Corporate Affairs records.</p>
+      </section>
+      <section class="privacy-note" aria-label="Privacy information">
+        <h2>Private by design</h2>
+        <p>Numbers are checked in this browser. They are not sent to a server or saved by this page. Do not use this tool as a substitute for an official MCA record search.</p>
+      </section>
+    </section>
+    <footer class="site-footer"><span>FileSure · Format validation utility</span><span>No account required · No tracking</span></footer>
+  </main>
+</body>
+</html>
