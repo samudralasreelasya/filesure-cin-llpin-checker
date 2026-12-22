@@ -47,7 +47,12 @@ export function parseCIN(value, currentYear = new Date().getFullYear()) {
   if (!Object.hasOwn(COMPANY_TYPES, typeCode)) return invalid(result, `Unrecognized company type code "${typeCode}". No meaning has been assumed.`);
   result.companyType = COMPANY_TYPES[typeCode];
   if (year < 1850) warn(result, `Incorporation year ${year} is unusually old; verify against MCA records. This is a heuristic, not a legal cutoff.`);
-  if (year > currentYear) warn(result, `Incorporation year ${year} is in the future relative to ${currentYear}.`);
+  if (year > currentYear) {
+    return invalid(
+      result,
+      `Incorporation year ${year} is in the future relative to ${currentYear}.`
+    );
+  }
   if (registration === "000000") warn(result, "Registration number is 000000, an unusual all-zero serial.");
   if (listingCode === "L" && typeCode === "PTC") warn(result, "Listed status combined with PTC (private company) is unusual; verify the classification.");
   if (listingCode === "L" && typeCode === "OPC") warn(result, "Listed status combined with OPC (One Person Company) is unusual; verify the classification.");

@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="YOUR_DEPLOYMENT_URL">🚀 Live Demo</a> •
+  <a href="https://filesure-cin-llpin-checker-three.vercel.app/">🚀 Live Demo</a> •
   <a href="https://github.com/samudralasreelasya/filesure-cin-llpin-checker">GitHub Repository</a>
 </p>
 
@@ -69,7 +69,10 @@ filesure-cin-llpin-checker/
 │   └── parser.test.js
 ├── package.json
 ├── _headers
+├── favicon.svg
+├── vercel.json
 └── README.md
+
 ```
 
 ## Run Locally
@@ -115,16 +118,30 @@ npm test
 ```
 
 The test suite covers validation rules, malformed inputs, duplicate detection, input limits, and CSV safety.
+## Reference Sources
+
+The following sources support codes or code variants included in the
+reference tables. Inclusion means the checker recognizes the pattern;
+it does not establish that a code is currently accepted by MCA.
+
+- **TG — Telangana:** [MCA Monthly Newsletter, June 2014](https://www.mca.gov.in/Ministry/pdf/Monthly_Newsletter_June_2014.pdf). Documents the AP-to-TG change.
+- **CT — Chhattisgarh:** [MCA-published registration list](https://www.mca.gov.in/Ministry/pdf/llpreg_2009.pdf). Historical published CIN evidence.
+- **UT — Uttarakhand:** Observed in the published CIN example `U62099UT2024PTC018300`. Secondary source; not an official MCA code-list confirmation.
+- **UR — Uttarakhand:** [Sunflag Power Limited financial statements](https://sunflagsteel.com/wp-content/uploads/2022/08/Audited-Financials-Sunflag-Power-March-2021.pdf). Published CIN evidence; not confirmation of current code status.
+- **FLC — Financial Lease Company as Public Limited:** [FIU-IND FINGate 2.0 Reports User Manual](https://fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf), page 70.
+
+For official company information, use [MCA Master Data Services](https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html).
 
 ## Validation Notes
 
 - CIN validation uses a 21-character structural pattern.
-- CIN state and company-type information are checked against the project's reference tables.
+- CIN state and company-type information are checked against curated reference tables.
+- Some recognized state-code variants have historical or secondary-source evidence and may not represent current MCA codes.
 - LLPIN validation uses the implemented `AAA-9999` pattern.
-- LLPIN fields such as state, incorporation year, listing status, and company type are reported as not encoded.
-- Reference data and LLPIN format assumptions require authoritative MCA verification before production use.
+- LLPIN fields such as state, incorporation year, listing status, and company type are not encoded in the implemented pattern.
+- A format match does not confirm that an identifier exists or is legally valid.
 
-This application should be treated as a format-checking utility, not an official MCA verification service.
+This application is a format-checking utility, not an official MCA verification service.
 
 ## Privacy & Security
 
@@ -132,21 +149,33 @@ This application should be treated as a format-checking utility, not an official
 - No user accounts or database are used.
 - No analytics or tracking are included.
 - CSV exports include protection against common spreadsheet formula injection.
-- Security headers are provided in `_headers` for supported static hosting platforms.
+- Vercel security headers are configured in `vercel.json`. The `_headers` file is retained for compatible static hosts.
 
 ## Deployment
 
-The project can be deployed using a static hosting platform such as Cloudflare Pages.
+The project is deployed as a static site on **Vercel**.
 
-1. Connect the GitHub repository.
+1. Import the GitHub repository into Vercel.
 2. Select the `main` branch.
-3. Configure the project as a static site.
-4. Leave the build command empty.
-5. Set the output directory to the repository root.
-6. Deploy the application.
+3. Use the static-site defaults; no build command is required.
+4. Set the output directory to the repository root if Vercel asks for one.
+5. Deploy the application.
 
-**Live Application:** [Open FileSure](YOUR_DEPLOYMENT_URL)
+Subsequent pushes to `main` trigger a new deployment.
 
+**Live Application:** https://filesure-cin-llpin-checker-three.vercel.app/## Deployment
+
+The project is deployed as a static site on **Vercel**.
+
+1. Import the GitHub repository into Vercel.
+2. Select the `main` branch.
+3. Use the static-site defaults; no build command is required.
+4. Set the output directory to the repository root if Vercel asks for one.
+5. Deploy the application.
+
+Subsequent pushes to `main` trigger a new deployment.
+
+**Live Application:** [Open FileSure](https://filesure-cin-llpin-checker-three.vercel.app/)
 ## Author
 
 **Samudrala Sreelasya**

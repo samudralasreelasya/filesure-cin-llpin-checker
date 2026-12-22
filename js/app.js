@@ -14,21 +14,61 @@ function updateInputMeta() {
   else if (lineCount > LIMITS.maxLines) setInputError(`Too many identifiers. The limit is ${LIMITS.maxLines.toLocaleString("en-IN")} non-empty lines.`);
   else setInputError("");
 }
-function addCell(row, text, className = "") {
-  const cell = document.createElement("td"); if (className) cell.className = className;
-  cell.textContent = text; row.append(cell); return cell;
+function addCell(row, text, className = "", label = "") {
+  const cell = document.createElement("td");
+
+  if (className) cell.className = className;
+  if (label) cell.dataset.label = label;
+
+  cell.textContent = text;
+  row.append(cell);
+
+  return cell;
 }
 function renderResult(result) {
-  const row = document.createElement("tr"); addCell(row, result.normalized);
-  const statusCell = addCell(row, ""), status = document.createElement("span");
+  const row = document.createElement("tr");
+
+  addCell(row, result.normalized, "", "Number");
+
+  const statusCell = addCell(row, "", "", "Result");
+  const status = document.createElement("span");
+
   status.className = `status status-${result.status}`;
-  status.textContent = result.status === "valid" ? "Valid format" : result.status === "warning" ? "Warning" : "Invalid";
-  statusCell.append(status); addCell(row, result.entityType); addCell(row, result.listing);
-  addCell(row, result.state); addCell(row, result.year); addCell(row, result.companyType);
-  const explanationCell = addCell(row, ""), list = document.createElement("ul"); list.className = "explanation-list";
-  for (const reason of result.reasons) { const item = document.createElement("li"); item.textContent = reason; list.append(item); }
-  if (result.referenceNote) { const item = document.createElement("li"); item.textContent = result.referenceNote; list.append(item); }
-  explanationCell.append(list); return row;
+  status.textContent =
+    result.status === "valid"
+      ? "Valid format"
+      : result.status === "warning"
+        ? "Warning"
+        : "Invalid";
+
+  statusCell.append(status);
+
+  addCell(row, result.entityType, "", "Entity type");
+  addCell(row, result.listing, "", "Listing");
+  addCell(row, result.state, "", "State");
+  addCell(row, result.year, "", "Year");
+  addCell(row, result.companyType, "", "Company type");
+
+  const explanationCell = addCell(row, "", "", "Explanation");
+  const list = document.createElement("ul");
+
+  list.className = "explanation-list";
+
+  for (const reason of result.reasons) {
+    const item = document.createElement("li");
+    item.textContent = reason;
+    list.append(item);
+  }
+
+  if (result.referenceNote) {
+    const item = document.createElement("li");
+    item.textContent = result.referenceNote;
+    list.append(item);
+  }
+
+  explanationCell.append(list);
+
+  return row;
 }
 function renderResults() {
   const visible = invalidFilter.checked ? latestResults.filter(item => item.status === "invalid") : latestResults;
